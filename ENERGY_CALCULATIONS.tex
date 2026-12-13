@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+
+% Document Styling & Colors
+\definecolor{primary}{RGB}{14, 116, 144}
+\definecolor{secondary}{RGB}{2, 132, 199}
+\definecolor{darkbg}{RGB}{15, 23, 42}
+\definecolor{accent}{RGB}{16, 185, 129}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=secondary,
+    citecolor=primary,
+    urlcolor=secondary
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{gray}{\small VoltiWatt: Energy \& Tariff Mathematical Model}}
+\lhead{\textcolor{gray}{\small Classroom 9206CR Analysis}}
+\rfoot{\thepage}
+
+\titleformat{\section}{\large\bfseries\color{primary}}{\thesection}{1em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{secondary}}{\thesubsection}{1em}{}
+
+\begin{document}
+
+\begin{center}
+    {\huge\bfseries\color{darkbg} VoltiWatt: Energy Consumption, Tariff Economics, and Waste Reduction Mathematical Modeling}\\[0.4cm]
+    {\large\bfseries Department of Mechanical \& Automation Engineering}\\[0.2cm]
+    {\normalsize Case Study: Classroom 9206CR (Civil Engineering Wing-B)}\\[0.2cm]
+    {\small Regulatory Framework: Maharashtra State Electricity Distribution Co. Ltd. (MSEDCL) LT-II (C) Tariff Schedule}
+    \vspace{0.4cm}
+    \hrule height 1pt
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{abstract}
+This document establishes the comprehensive mathematical modeling, electrical load formulations, regulatory tariff calculations, and economic feasibility assessments for the \textbf{VoltiWatt} Smart Campus Energy Automation System. Focusing on Classroom 9206CR, which comprises 9 ceiling fans and 12 LED tubelights, this work details the connected load determination, active versus idle operational profiles, MSEDCL LT-II (C) commercial tariff calculations (for connections $>50\text{ kW}$), financial savings derivations, environmental emission offsets, and return on investment (ROI) metrics.
+\end{abstract}
+
+\section{System Architecture \& Connected Load Inventory}
+
+\subsection{Appliance Inventory for Classroom 9206CR}
+Classroom 9206CR is equipped with standard educational institution electrical fixtures distributed across two primary functional circuits:
+\begin{enumerate}
+    \item \textbf{Circuit 1 (Ventilation/Fans):} Controlled via ESP32 Relay Channel 1 (GPIO 25).
+    \item \textbf{Circuit 2 (Illumination/Tubelights):} Controlled via ESP32 Relay Channel 2 (GPIO 26).
+\end{enumerate}
+
+Let $N_f$ and $N_l$ denote the quantity of ceiling fans and tubelights, and let $P_f$ and $P_l$ represent their respective rated power consumptions:
+\begin{align}
+    N_f &= 9 \quad (\text{Ceiling Fans}), \quad P_f = 75\,\text{W} \quad (\text{Conventional Induction Motor}) \\
+    N_l &= 12 \quad (\text{Tubelights}), \quad P_l = 20\,\text{W} \quad (\text{Standard T8 LED Batten Fixture})
+\end{align}
+
+\subsection{Mathematical Formulation of Connected Load}
+The total peak connected load of the classroom, $P_{\text{conn}}$, is given by the linear superposition of the load groups:
+\begin{equation}
+    P_{\text{conn}} = \sum_{i=1}^{N_f} P_f + \sum_{j=1}^{N_l} P_l = (N_f \times P_f) + (N_l \times P_l)
+\end{equation}
+
+Substituting the physical parameters of Classroom 9206CR:
+\begin{align}
+    P_{\text{fans}} &= 9 \times 75\,\text{W} = 675\,\text{W} = 0.675\,\text{kW} \\
+    P_{\text{lights}} &= 12 \times 20\,\text{W} = 240\,\text{W} = 0.240\,\text{kW} \\
+    P_{\text{conn}} &= 675\,\text{W} + 240\,\text{W} = \mathbf{915\,\text{W}} = \mathbf{0.915\,\text{kW}}
+\end{align}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Classroom 9206CR Connected Electrical Load Inventory}
+\label{tab:load_inventory}
+\begin{tabularx}{\textwidth}{lccccc}
+\toprule
+\textbf{Appliance Type} & \textbf{Count ($N$)} & \textbf{Unit Rating ($P$)} & \textbf{Relay Channel} & \textbf{GPIO Pin} & \textbf{Total Power ($P_{\text{total}}$)} \\
+\midrule
+Ceiling Fans & 9 & $75\,\text{W}$ & Channel 1 & GPIO 25 & $675\,\text{W}$ ($0.675\,\text{kW}$) \\
+LED Tubelights & 12 & $20\,\text{W}$ & Channel 2 & GPIO 26 & $240\,\text{W}$ ($0.240\,\text{kW}$) \\
+\midrule
+\textbf{Total Connected Load} & \textbf{21} & --- & --- & --- & $\mathbf{915\,\text{W}}$ ($\mathbf{0.915\,\text{kW}}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{MSEDCL Regulatory Tariff Modeling}
+
+\subsection{Tariff Classification: LT-II (C) Commercial Category}
+Educational institutions and technical campuses in Maharashtra with cumulative sanctioned contract demand exceeding $50\,\text{kW}$ fall under the \textbf{MSEDCL LT-II (C)} (Low Tension Commercial, $>50\,\text{kW}$ Load) schedule.
+
+The regulatory billing components approved by the Maharashtra Electricity Regulatory Commission (MERC) comprise:
+\begin{itemize}
+    \item \textbf{Base Energy Charge ($E_b$):} \text{₹}$13.65$ per unit ($\text{kWh}$).
+    \item \textbf{Wheeling Charge ($W$):} \text{₹}$1.60$ per unit ($\text{kWh}$).
+    \item \textbf{Electricity Duty ($D$):} $21.0\%$ ad valorem on energy and wheeling charges.
+    \item \textbf{Fixed / Demand Charge ($F_d$):} \text{₹}$520.00$ per $\text{kVA}$ per month.
+    \item \textbf{Fuel Adjustment Charge (FAC):} Variable pass-through mechanism (assumed nominal base).
+\end{itemize}
+
+\subsection{Derivation of Effective Unit Energy Tariff ($T_{\text{eff}}$)}
+The effective variable tariff per kilowatt-hour ($T_{\text{eff}}$) combines the net energy charges, wheeling charges, and statutory state electricity duty:
+\begin{equation}
+    T_{\text{eff}} = (E_b + W) \times (1 + D)
+\end{equation}
+
+Substituting the active MSEDCL tariff rates:
+\begin{align}
+    T_{\text{eff}} &= (13.65 + 1.60) \times (1 + 0.21) \\
+    &= 15.25 \times 1.21 \\
+    &= \mathbf{₹18.4525\,\text{per kWh}} \approx \mathbf{₹18.45\,\text{/ kWh}}
+\end{align}
+
+\section{Energy Consumption \& Waste Reduction Formulations}
+
+\subsection{Baseline Operation vs. Automated VoltiWatt Control}
+In unautomated academic institutions, classroom lighting and fans frequently remain active during scheduled recesses, lunch breaks, and unassigned lecture periods due to occupant negligence.
+
+Let $t_{\text{active}}$ denote the legitimate scheduled instruction duration, and let $t_{\text{waste}}$ represent the duration during which loads operate without occupants. Total daily energy consumed without automation ($E_{\text{unautomated}}$) is:
+\begin{equation}
+    E_{\text{unautomated}} = P_{\text{conn}} \times (t_{\text{active}} + t_{\text{waste}})
+\end{equation}
+
+Under VoltiWatt automated timetable and curfew control, relays automatically isolate load circuits when $t \in \text{Recess}$, restricting energy consumption to strictly occupied intervals:
+\begin{equation}
+    E_{\text{voltiwatt}} = P_{\text{conn}} \times t_{\text{active}}
+\end{equation}
+
+The net conserved daily energy ($\Delta E_{\text{saved}}$) is directly equal to the eliminated unmetered waste:
+\begin{equation}
+    \Delta E_{\text{saved}} = E_{\text{unautomated}} - E_{\text{voltiwatt}} = P_{\text{conn}} \times t_{\text{waste}}
+\end{equation}
+
+\subsection{Quantification of Prevented Waste Periods in 9206CR}
+Based on the departmental timetable matrix of Classroom 9206CR, three recurrent non-instructional intervals are automated:
+
+\begin{enumerate}
+    \item \textbf{Morning Break Interval ($\Delta t_{\text{break}}$):}
+    \begin{align}
+        \Delta t_{\text{break}} &= 10\,\text{minutes} = \frac{10}{60}\,\text{hours} \approx 0.1667\,\text{h} \\
+        \Delta E_{\text{break}} &= 0.915\,\text{kW} \times 0.1667\,\text{h} = \mathbf{0.1525\,\text{kWh}}
+    \end{align}
+
+    \item \textbf{Lunch Recess Interval ($\Delta t_{\text{lunch}}$):}
+    \begin{align}
+        \Delta t_{\text{lunch}} &= 60\,\text{minutes} = 1.0000\,\text{hour} \\
+        \Delta E_{\text{lunch}} &= 0.915\,\text{kW} \times 1.0000\,\text{h} = \mathbf{0.9150\,\text{kWh}}
+    \end{align}
+
+    \item \textbf{Vacant Lecture / Transition Intervals ($\Delta t_{\text{vacant}}$):}
+    Unscheduled periods, teacher transitions, and end-of-day delayed shutoffs average $90\,\text{minutes}$ daily:
+    \begin{align}
+        \Delta t_{\text{vacant}} &= 90\,\text{minutes} = 1.5000\,\text{hours} \\
+        \Delta E_{\text{vacant}} &= 0.915\,\text{kW} \times 1.5000\,\text{h} = \mathbf{1.3725\,\text{kWh}}
+    \end{align}
+\end{enumerate}
+
+\subsection{Cumulative Daily Conserved Energy}
+The total daily conserved energy per classroom ($\Delta E_{\text{daily}}$) is:
+\begin{align}
+    \Delta E_{\text{daily}} &= \Delta E_{\text{break}} + \Delta E_{\text{lunch}} + \Delta E_{\text{vacant}} \\
+    &= 0.1525 + 0.9150 + 1.3725 = \mathbf{2.4400\,\text{kWh / day}}
+\end{align}
+
+\subsection{Full ``Day Off'' / Institutional Holiday Model}
+When a day is designated as an administrative holiday or weekend via the timetable ``Day Off'' control:
+\begin{equation}
+    \Delta E_{\text{holiday}} = P_{\text{conn}} \times t_{\text{day}} = 0.915\,\text{kW} \times 8.0\,\text{h} = \mathbf{7.3200\,\text{kWh / holiday}}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Energy Waste Prevention Breakdown for Classroom 9206CR}
+\label{tab:energy_savings}
+\begin{tabularx}{\textwidth}{lcccc}
+\toprule
+\textbf{Operational Event} & \textbf{Time Span} & \textbf{Duration ($h$)} & \textbf{Formula} & \textbf{Energy Saved ($\text{kWh}$)} \\
+\midrule
+Morning Recess Shutoff & 11:00 AM -- 11:10 AM & $0.167\,\text{h}$ & $0.915\,\text{kW} \times 0.167\,\text{h}$ & $0.153\,\text{kWh}$ \\
+Lunch Recess Shutoff & 01:10 PM -- 02:10 PM & $1.000\,\text{h}$ & $0.915\,\text{kW} \times 1.000\,\text{h}$ & $0.915\,\text{kWh}$ \\
+Vacant / Transition Period & Intermittent & $1.500\,\text{h}$ & $0.915\,\text{kW} \times 1.500\,\text{h}$ & $1.373\,\text{kWh}$ \\
+\midrule
+\textbf{Total Daily Conservation} & --- & $\mathbf{2.667\,\text{h}}$ & $\sum \Delta E$ & $\mathbf{2.440\,\text{kWh / day}}$ \\
+\midrule
+Full Day Off (Holiday) & 08:00 AM -- 04:00 PM & $8.000\,\text{h}$ & $0.915\,\text{kW} \times 8.000\,\text{h}$ & $7.320\,\text{kWh / day}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Financial Feasibility \& Cost-Benefit Calculations}
+
+\subsection{Daily Financial Savings ($S_{\text{daily}}$)}
+Using the effective MSEDCL unit rate $T_{\text{eff}} = \text{₹}18.4525$:
+\begin{equation}
+    S_{\text{daily}} = \Delta E_{\text{daily}} \times T_{\text{eff}} = 2.44\,\text{kWh} \times ₹18.4525 = \mathbf{₹45.02\,\text{per day}}
+\end{equation}
+
+\subsection{Monthly Financial Savings ($S_{\text{monthly}}$)}
+Assuming an academic calendar of $N_{\text{days}} = 24$ working days per calendar month:
+\begin{align}
+    \Delta E_{\text{monthly}} &= 2.44\,\text{kWh/day} \times 24\,\text{days} = \mathbf{58.56\,\text{kWh / month}} \\
+    S_{\text{monthly}} &= 58.56\,\text{kWh} \times ₹18.4525 = \mathbf{₹1,080.43\,\text{per month}}
+\end{align}
+
+\subsection{Annual Academic Year Savings ($S_{\text{annual}}$)}
+Assuming an academic operating cycle of $N_{\text{months}} = 10$ operational months:
+\begin{align}
+    \Delta E_{\text{annual}} &= 58.56\,\text{kWh/month} \times 10\,\text{months} = \mathbf{585.60\,\text{kWh / year}} \\
+    S_{\text{annual}} &= 585.60\,\text{kWh} \times ₹18.4525 = \mathbf{₹10,804.32\,\text{per year}}
+\end{align}
+
+\section{Campus-Scale Projections (Departmental Block of 20 Classrooms)}
+Let $M = 20$ denote the total number of classrooms across Civil Engineering Wing-B and adjacent department blocks:
+
+\begin{align}
+    \Delta E_{\text{block, daily}} &= M \times \Delta E_{\text{daily}} = 20 \times 2.44\,\text{kWh} = \mathbf{48.80\,\text{kWh / day}} \\
+    S_{\text{block, monthly}} &= M \times S_{\text{monthly}} = 20 \times ₹1,080.43 = \mathbf{₹21,608.64\,\text{per month}} \\
+    S_{\text{block, annual}} &= M \times S_{\text{annual}} = 20 \times ₹10,804.32 = \mathbf{₹2,16,086.40\,\text{per year}}
+\end{align}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comprehensive Economic Scaling Matrix (MSEDCL LT-II (C) Tariff)}
+\label{tab:scaling_matrix}
+\begin{tabularx}{\textwidth}{lcccc}
+\toprule
+\textbf{Scale Horizon} & \textbf{Classrooms ($M$)} & \textbf{Energy Saved ($\text{kWh}$)} & \textbf{Tariff Rate} & \textbf{Net Cost Reduction} \\
+\midrule
+Daily & 1 Room & $2.44\,\text{kWh}$ & ₹$18.45$ & \textbf{₹45.02} \\
+Monthly ($24$ Days) & 1 Room & $58.56\,\text{kWh}$ & ₹$18.45$ & \textbf{₹1,080.43} \\
+Annual ($10$ Months) & 1 Room & $585.60\,\text{kWh}$ & ₹$18.45$ & \textbf{₹10,804.32} \\
+\midrule
+Monthly ($24$ Days) & 20 Rooms & $1,171.20\,\text{kWh}$ & ₹$18.45$ & \textbf{₹21,608.64} \\
+Annual ($10$ Months) & 20 Rooms & $11,712.00\,\text{kWh}$ & ₹$18.45$ & \textbf{₹2,16,086.40} ($> \text{₹}2.16\text{ Lakhs}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Environmental Carbon Emission Modeling}
+In accordance with the Central Electricity Authority of India (CEA) baseline emission database, the grid emission factor ($\eta_{\text{CO}_2}$) for the Indian regional grid is approximately:
+\begin{equation}
+    \eta_{\text{CO}_2} = 0.82\,\text{kg CO}_2\,\text{per kWh}
+\end{equation}
+
+The mass of carbon dioxide emissions prevented ($\Delta M_{\text{CO}_2}$) is modeled by:
+\begin{equation}
+    \Delta M_{\text{CO}_2} = \Delta E \times \eta_{\text{CO}_2}
+\end{equation}
+
+\begin{align}
+    \text{Single Classroom Annual Carbon Offset:} \quad &\Delta M_{\text{CO}_2, 1} = 585.6\,\text{kWh} \times 0.82 = \mathbf{480.19\,\text{kg CO}_2 / \text{yr}} \\
+    \text{Campus Block (20 Rooms) Carbon Offset:} \quad &\Delta M_{\text{CO}_2, 20} = 11,712.0\,\text{kWh} \times 0.82 = \mathbf{9,603.84\,\text{kg CO}_2 / \text{yr}} \approx \mathbf{9.6\,\text{tonnes / yr}}
+\end{align}
+
+\section{Capital Expenditure (CapEx) \& Return on Investment (ROI)}
+
+\subsection{Hardware Bill of Materials (BoM)}
+The non-intrusive retrofit node deployed per classroom consists of:
+\begin{table}[htbp]
+\centering
+\small
+\caption{CapEx Breakdown per Classroom Retrofit Node}
+\label{tab:capex}
+\begin{tabularx}{\textwidth}{llr}
+\toprule
+\textbf{Subsystem Component} & \textbf{Specifications} & \textbf{Cost (INR)} \\
+\midrule
+Microcontroller Core & ESP32 NodeMCU-32S Dual-Core WiFi/BLE & ₹$450.00$ \\
+Energy Metering Module & Peacefair PZEM-004T v3.0 AC Sub-Meter with Current Transformer & ₹$850.00$ \\
+Switching Actuator Board & 2-Channel 5V Optocoupled Relay Module ($10\,\text{A} / 250\,\text{V}$) & ₹$180.00$ \\
+Manual Override Sensor & TTP223 Capacitive Touch Module & ₹$40.00$ \\
+Auxiliary Power Supply & Hi-Link 5V/3W AC-DC Step-Down Isolated Converter & ₹$280.00$ \\
+Enclosure \& Wiring & Flame-retardant ABS Junction Box, Terminal Blocks, Jumpers & ₹$350.00$ \\
+Installation Labor & Qualified campus electrician labor allowance & ₹$350.00$ \\
+\midrule
+\textbf{Total Capital Expenditure ($\text{CapEx}$)} & & \textbf{₹2,500.00} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Capital Payback Period}
+The simple payback period in months ($T_{\text{payback}}$) is:
+\begin{equation}
+    T_{\text{payback}} = \frac{\text{CapEx}}{S_{\text{monthly}}} = \frac{₹2,500.00}{₹1,080.43} = \mathbf{2.31\,\text{Months}}
+\end{equation}
+
+\subsection{Return on Investment (ROI) in Year 1}
+The first-year Return on Investment percentage is:
+\begin{equation}
+    \text{ROI}_{\text{Year 1}} = \frac{S_{\text{annual}} - \text{CapEx}}{\text{CapEx}} \times 100\% = \frac{₹10,804.32 - ₹2,500.00}{₹2,500.00} \times 100\% = \mathbf{332.17\%}
+\end{equation}
+
+\section{Conclusion}
+The mathematical formulations confirm that automated scheduling of Classroom 9206CR saves $2.44\,\text{kWh}$ daily, generating $\text{₹}1,080.43$ in monthly operational savings at the MSEDCL LT-II (C) commercial tariff ($\text{₹}18.45/\text{kWh}$). Scaled across a 20-classroom campus block, annual financial savings exceed $\text{₹}2.16\,\text{Lakhs}$ while mitigating $9.6\,\text{tonnes}$ of carbon dioxide emissions, yielding complete capital amortization within $2.3\,\text{months}$.
+
+\end{document}

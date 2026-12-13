@@ -1,0 +1,24 @@
+{
+  "ESP32-9206CR": {
+    "deviceId": "ESP32-9206CR",
+    "classroom": "9206CR",
+    "floor": 2,
+    "deviceType": "ESP32",
+    "ip": "192.168.137.226",
+    "lastSeen": "2026-10-13T08:30:41.994Z",
+    "relays": {
+      "1": {
+        "name": "Fan 1",
+        "loadId": "fan1",
+        "gpio": 25,
+        "state": "OFF"
+      },
+      "2": {
+        "name": "Light 1",
+        "loadId": "light1",
+        "gpio": 26,
+        "state": "OFF"
+      }
+    }
+  }
+}
