@@ -1,0 +1,7 @@
+# Exclude calculation write-ups, report generators, and Windows launcher batch file
+# from GitHub's language bar so only actual application and firmware code is counted.
+ENERGY_CALCULATIONS.tex linguist-documentation
+ENERGY_CALCULATIONS_DOCUMENT.html linguist-documentation
+generate_report.py linguist-documentation
+generate_schematics.py linguist-documentation
+start.bat linguist-documentation
