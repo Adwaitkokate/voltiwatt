@@ -10,7 +10,7 @@ VoltiWatt combines a simple 3D classroom layout in the browser, a local Node ser
 
 - `index.html`, `css/`, `js/`: 3D campus/classroom viewer, weekly schedule screen, and live status UI
 - `backend/`: Express/Node server (`server.js`), device registry, and sample schedule files
-- `hardware/esp32/`: ESP32 Arduino (`esp32_smart_classroom_9206cr.ino`) and MicroPython (`main.py`) sketches
+- `hardware/esp32/`: ESP32 Arduino (`esp32_smart_classroom_9206cr.ino`, C++) and alternative MicroPython (`main.py`, Python) firmware options
 - `SETUP_GUIDE.md`, `MDM_FA2_REPORT.md`, `ENERGY_CALCULATIONS_DOCUMENT.md`: Setup guide, wiring notes, and project report
 - `circuit_schematic.png`, `hardware_testbed.jpg`, `screenshot*.png`: Hardware and UI captures
 

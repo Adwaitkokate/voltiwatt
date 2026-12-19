@@ -1,7 +1,7 @@
 # Exclude calculation write-ups, report generators, and Windows launcher batch file
-# from GitHub's language bar so only actual application and firmware code is counted.
-ENERGY_CALCULATIONS.tex linguist-documentation
-ENERGY_CALCULATIONS_DOCUMENT.html linguist-documentation
-generate_report.py linguist-documentation
-generate_schematics.py linguist-documentation
-start.bat linguist-documentation
+# so GitHub's language stats reflect only the app, 3D dashboard, and ESP32 code.
+ENERGY_CALCULATIONS.tex linguist-detectable=false
+ENERGY_CALCULATIONS_DOCUMENT.html linguist-detectable=false
+generate_report.py linguist-detectable=false
+generate_schematics.py linguist-detectable=false
+start.bat linguist-detectable=false
